@@ -40,6 +40,7 @@ scope_opt_in_language_servers = [
     "tailwindcss-language-server",
     "emmet-language-server",
 ]
+debuggers = ["ElixirLS"]
 
 [overrides.heex]
 opt_into_language_servers = [
