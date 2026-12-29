@@ -7,6 +7,19 @@
   ";"
 ] @punctuation.delimiter
 
+; Brackets
+(ERROR
+  [
+    "("
+    ")"
+    "["
+    "]"
+    "{"
+    "}"
+    "<<"
+    ">>"
+  ] @punctuation.bracket)
+
 ; Tuples
 (tuple
   "{" @punctuation.bracket
