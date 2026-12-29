@@ -1,5 +1,5 @@
 name = "EEx"
-grammar = "heex"
+grammar = "eex"
 path_suffixes = ["eex"]
 block_comment = { start = "<%!-- ", prefix = "", end = " --%>", tab_size = 0 }
 autoclose_before = ";:.,=}])>%"

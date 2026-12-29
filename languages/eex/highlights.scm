@@ -8,11 +8,4 @@
 ; Comments can use the following tag delimiters:
 ;     `<%!--` and `--%>`
 ;     `<%#` and `%>`
-[
-  (comment
-    "<%!--"
-    "--%>")
-  (comment
-    "<%#"
-    "%>")
-] @comment
+(comment) @comment
