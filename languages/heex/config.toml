@@ -23,6 +23,7 @@ scope_opt_in_language_servers = [
     "lexical",
     "tailwindcss-language-server",
 ]
+debuggers = ["ElixirLS"]
 
 [overrides.elixir]
 opt_into_language_servers = [
