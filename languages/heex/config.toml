@@ -1,6 +1,6 @@
 name = "HEEx"
 grammar = "heex"
-path_suffixes = ["heex", "html.eex", "leex", "neex"]
+path_suffixes = ["heex", "leex", "neex"]
 block_comment = { start = "<%!-- ", prefix = "", end = " --%>", tab_size = 0 }
 wrap_characters = { start_prefix = "<", start_suffix = ">", end_prefix = "</", end_suffix = ">" }
 autoclose_before = ">})%"

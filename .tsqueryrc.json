@@ -5,6 +5,10 @@
     "languages/([^/]+)/[^/]+\\.scm",
     "grammars/([^/]+)/queries/[^/]+\\.scm"
   ],
+  "parser_aliases": {
+    "html-eex": "eex",
+    "xml-eex": "eex"
+  },
   "valid_captures": {
     "brackets": {
       "open": "Captures opening brackets, braces, and quotes",
@@ -109,6 +113,7 @@
       "elixir": "Captures Elixir expressions",
       "function": "Captures function identifiers",
       "heex": "Captures HEEx templates",
+      "html": "Captures HTML content",
       "identifier": "Captures all identifiers (i.e. variables, functions, atoms, keywords, and module attributes)",
       "quoted_atom": "Captures quoted atoms",
       "sigil_curly": "Captures sigils using curly bracket delimiters",
@@ -116,7 +121,8 @@
       "sigil_square": "Captures sigils using square bracket delimiters",
       "sigil_quote": "Captures sigils using quote mark delimiters",
       "slot": "Captures HEEx slot identifiers",
-      "string": "Captures strings"
+      "string": "Captures strings",
+      "xml": "Captures XML content"
     },
     "redactions": {
       "redact": "Captures values to be redacted"

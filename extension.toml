@@ -15,17 +15,23 @@ languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 opt_in_languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 
 [language_servers.expert.language_ids]
 "Elixir" = "elixir"
 "EEx" = "eex"
 "HEEx" = "heex"
+"HTML+EEx" = "eex"
+"XML+EEx" = "eex"
 
 [language_servers.elixir-ls]
 name = "ElixirLS"
@@ -33,12 +39,16 @@ languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 
 [language_servers.elixir-ls.language_ids]
 "Elixir" = "elixir"
 "EEx" = "eex"
 "HEEx" = "heex"
+"HTML+EEx" = "eex"
+"XML+EEx" = "eex"
 
 [language_servers.dexter]
 name = "Dexter"
@@ -46,17 +56,23 @@ languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 opt_in_languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 
 [language_servers.dexter.language_ids]
 "Elixir" = "elixir"
 "EEx" = "eex"
 "HEEx" = "heex"
+"HTML+EEx" = "eex"
+"XML+EEx" = "eex"
 
 [language_servers.next-ls]
 name = "Next LS"
@@ -64,17 +80,23 @@ languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 opt_in_languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 
 [language_servers.next-ls.language_ids]
 "Elixir" = "elixir"
 "EEx" = "eex"
 "HEEx" = "heex"
+"HTML+EEx" = "eex"
+"XML+EEx" = "eex"
 
 [language_servers.lexical]
 name = "Lexical"
@@ -82,17 +104,23 @@ languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 opt_in_languages = [
     "Elixir",
     "EEx",
     "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
 ]
 
 [language_servers.lexical.language_ids]
 "Elixir" = "elixir"
 "EEx" = "eex"
 "HEEx" = "heex"
+"HTML+EEx" = "eex"
+"XML+EEx" = "eex"
 
 [debug_adapters.ElixirLS]
 
