@@ -21,12 +21,5 @@
   (#set! injection.language "elixir"))
 
 ; Comment parsing languages support
-((comment
-  "<%!--"
-  "--%>") @injection.content
-  (#set! injection.language "comment"))
-
-((comment
-  "<%#"
-  "%>") @injection.content
+((comment) @injection.content
   (#set! injection.language "comment"))

@@ -1,12 +1,5 @@
 ; Comments
-[
-  (comment
-    "<%!--"
-    "--%>")
-  (comment
-    "<%#"
-    "%>")
-] @comment
+(comment) @comment
 
 ; Elixir expressions
 (directive) @elixir

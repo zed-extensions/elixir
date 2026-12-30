@@ -1,8 +1,1 @@
-[
-  (comment
-    "<%!--"
-    "--%>")
-  (comment
-    "<%#"
-    "%>")
-] @annotation
+(comment) @annotation
