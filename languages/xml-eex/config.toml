@@ -1,0 +1,34 @@
+name = "XML+EEx"
+grammar = "eex"
+path_suffixes = ["xml.eex"]
+block_comment = { start = "<%!-- ", prefix = "", end = " --%>", tab_size = 0 }
+wrap_characters = { start_prefix = "<", start_suffix = ">", end_prefix = "</", end_suffix = ">" }
+autoclose_before = ">})%"
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "<", end = ">", close = true, newline = true },
+    { start = "%", end = "%", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment"] },
+    { start = "'", end = "'", close = true, newline = false, not_in = ["comment"] },
+    { start = "!--", end = " --", close = true, newline = false, not_in = ["comment"] },
+]
+tab_size = 2
+scope_opt_in_language_servers = [
+    "elixir-ls",
+    "expert",
+    "dexter",
+    "next-ls",
+    "lexical",
+]
+debuggers = ["ElixirLS"]
+
+[overrides.elixir]
+opt_into_language_servers = [
+    "elixir-ls",
+    "expert",
+    "dexter",
+    "next-ls",
+    "lexical",
+]
