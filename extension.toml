@@ -18,13 +18,6 @@ languages = [
     "HTML+EEx",
     "XML+EEx",
 ]
-opt_in_languages = [
-    "Elixir",
-    "EEx",
-    "HEEx",
-    "HTML+EEx",
-    "XML+EEx",
-]
 
 [language_servers.expert.language_ids]
 "Elixir" = "elixir"
@@ -36,6 +29,13 @@ opt_in_languages = [
 [language_servers.elixir-ls]
 name = "ElixirLS"
 languages = [
+    "Elixir",
+    "EEx",
+    "HEEx",
+    "HTML+EEx",
+    "XML+EEx",
+]
+opt_in_languages = [
     "Elixir",
     "EEx",
     "HEEx",
