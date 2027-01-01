@@ -1,5 +1,3 @@
-use std::fs;
-
 use zed_extension_api::{
     self as zed, CodeLabel, CodeLabelSpan, LanguageServerId, Result, Worktree,
     lsp::{Completion, CompletionKind, Symbol, SymbolKind},
@@ -13,17 +11,21 @@ struct NextLsBinary {
     args: Vec<String>,
 }
 
-pub struct NextLs {
-    cached_binary_path: Option<String>,
-}
+pub struct NextLs;
 
 impl NextLs {
     pub const LANGUAGE_SERVER_ID: &'static str = "next-ls";
+    const DISABLE_NOTICE: &'static str = "\n\nThe Elixir extension will no longer install Next LS for you.\n\
+    Support for it will be removed some time in the future; the\n\
+    elixir-tools/next-ls repository was archived on **2025-10-08**.\n\n\
+    Consider switching to Expert or Dexter instead.\n\n\
+    If you would still like to use Next LS for now, provide your\n\
+    own custom `nextls` binary by passing its path and `--stdio` in\n\
+    your settings file via `lsp.next-ls.binary.path` and\n\
+    `lsp.next-ls.binary.arguments` respectively.";
 
     pub fn new() -> Self {
-        Self {
-            cached_binary_path: None,
-        }
+        Self
     }
 
     pub fn language_server_command(
@@ -42,10 +44,10 @@ impl NextLs {
 
     fn language_server_binary(
         &mut self,
-        language_server_id: &LanguageServerId,
+        _language_server_id: &LanguageServerId,
         worktree: &Worktree,
     ) -> Result<NextLsBinary> {
-        let (platform, arch) = zed::current_platform();
+        util::remove_outdated_versions(Self::LANGUAGE_SERVER_ID, Self::LANGUAGE_SERVER_ID)?;
 
         let binary_settings = config::get_binary_settings(Self::LANGUAGE_SERVER_ID, worktree);
         let binary_args = config::get_binary_args(&binary_settings)
@@ -65,96 +67,7 @@ impl NextLs {
             });
         }
 
-        if let Some(binary_path) = &self.cached_binary_path
-            && fs::metadata(binary_path).is_ok_and(|stat| stat.is_file())
-        {
-            return Ok(NextLsBinary {
-                path: binary_path.clone(),
-                args: binary_args,
-            });
-        }
-
-        zed::set_language_server_installation_status(
-            language_server_id,
-            &zed::LanguageServerInstallationStatus::CheckingForUpdate,
-        );
-
-        let release = match zed::latest_github_release(
-            "elixir-tools/next-ls",
-            zed::GithubReleaseOptions {
-                require_assets: true,
-                pre_release: false,
-            },
-        ) {
-            Ok(release) => release,
-            Err(_) => {
-                if let Some(binary_path) =
-                    util::find_existing_binary(Self::LANGUAGE_SERVER_ID, Self::LANGUAGE_SERVER_ID)
-                {
-                    self.cached_binary_path = Some(binary_path.clone());
-                    return Ok(NextLsBinary {
-                        path: binary_path,
-                        args: binary_args,
-                    });
-                }
-                return Err("failed to download latest github release".to_string());
-            }
-        };
-
-        let asset_name = format!(
-            "{}_{os}_{arch}{extension}",
-            Self::LANGUAGE_SERVER_ID.replace("-", "_"),
-            os = match platform {
-                zed::Os::Mac => "darwin",
-                zed::Os::Linux => "linux",
-                zed::Os::Windows => "windows",
-            },
-            arch = match arch {
-                zed::Architecture::Aarch64 => "arm64",
-                zed::Architecture::X8664 => "amd64",
-                zed::Architecture::X86 =>
-                    return Err(format!("unsupported architecture: {arch:?}")),
-            },
-            extension = match platform {
-                zed::Os::Mac | zed::Os::Linux => "",
-                zed::Os::Windows => ".exe",
-            },
-        );
-
-        let asset = release
-            .assets
-            .iter()
-            .find(|asset| asset.name == asset_name)
-            .ok_or_else(|| format!("no asset found matching {:?}", asset_name))?;
-
-        let version_dir = format!("{}-{}", Self::LANGUAGE_SERVER_ID, release.version);
-        fs::create_dir_all(&version_dir).map_err(|e| format!("failed to create directory: {e}"))?;
-
-        let binary_path = format!("{}/{}", version_dir, Self::LANGUAGE_SERVER_ID);
-
-        if !fs::metadata(&binary_path).is_ok_and(|stat| stat.is_file()) {
-            zed::set_language_server_installation_status(
-                language_server_id,
-                &zed::LanguageServerInstallationStatus::Downloading,
-            );
-
-            zed::download_file(
-                &asset.download_url,
-                &binary_path,
-                zed::DownloadedFileType::Uncompressed,
-            )
-            .map_err(|e| format!("failed to download file: {e}"))?;
-
-            zed::make_file_executable(&binary_path)?;
-
-            util::remove_outdated_versions(Self::LANGUAGE_SERVER_ID, &version_dir)?;
-        }
-
-        self.cached_binary_path = Some(binary_path.clone());
-        Ok(NextLsBinary {
-            path: binary_path,
-            args: binary_args,
-        })
+        Err(Self::DISABLE_NOTICE.to_string())
     }
 
     pub fn language_server_initialization_options(
